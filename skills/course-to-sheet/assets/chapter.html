@@ -1,0 +1,29 @@
+<style>/* paste sheet.css here */</style>
+<h1><span class="y">Caches</span></h1>
+<p class="lead">Fetching the same thing twice is slow.<br>What if you kept a <span class="t">copy nearby</span>?</p>
+
+<h2>Hit and miss</h2>
+<figure data-f="hit" data-alt="App, cache and database connected by arrows"></figure>
+<div class="def"><span class="tag">Definition</span>
+<p>A <b>cache hit</b> is a request the cache can answer. A <b>cache miss</b> has to go on to the database.</p>
+<span class="src">Slides 01, p. 4</span></div>
+
+<h3>Average wait</h3>
+<p class="eq"><span class="y">T</span> = <span class="t">h · t<sub>c</sub></span> + <span class="r">(1 − h) · t<sub>d</sub></span></p>
+<div class="sec"><ul><li>h: share of requests that hit</li><li>t<sub>c</sub>: time for the cache</li><li>t<sub>d</sub>: time for a miss</li></ul></div>
+<div class="ex"><span class="tag">Worked example</span>
+<p>h = 0.9, t<sub>c</sub> = 2 ms, t<sub>d</sub> = 100 ms: 0.9 · 2 + 0.1 · 100 = 11.8 ms.</p></div>
+<div class="warn"><span class="tag">Exception</span>
+<p>If the data changes in the database, the copy is stale until it expires or is deleted.</p></div>
+<div class="added"><span class="tag">Not in the course</span>
+<p>Real systems also lose a little time checking the cache on a miss.</p></div>
+
+<h2>Easily confused</h2>
+<div class="tbl"><table><tr><th>Term</th><th>What happens</th><th>Typical mistake</th></tr>
+<tr><td>Expiry</td><td>The copy is too old</td><td>Thinking the cache was full</td></tr>
+<tr><td>Eviction</td><td>The cache is full and drops a copy</td><td>Thinking the copy was wrong</td></tr></table></div>
+
+<h2>Recall</h2>
+<details class="q"><summary>Why can a cache return a wrong answer?</summary><p>Its copy can be older than the data in the database.</p></details>
+
+<p class="end"><span class="t">Near and small</span> beats <span class="r">far and complete</span>,<br>as long as you ask again.</p>
